@@ -11,7 +11,8 @@ Each package version is published under a release tag (`<pkg>-<ver>-<rev>`, such
 | Asset | Contents |
 | :--- | :--- |
 | `<pkg>-<ver>-<rev>.tar.zst` | Run files (`bin/`, `lib/*.so*`, `dep/`, `meta/`, `etc/`, runtime `share/`). |
-| `<pkg>-dev-<ver>-<rev>.tar.zst` | Development files (`include/`, `lib/pkgconfig/`, `share/pkgconfig/`, `lib/cmake/`, `*.a`), when present. |
+| `<pkg>-<split>-<ver>-<rev>.tar.zst` | Optional per-library or component split archives declared via `uny_lib_splits` (e.g., `lib`, `lib-gcc`, `lib-stdcxx`). |
+| `<pkg>-dev-<ver>-<rev>.tar.zst` | Development files (`include/`, `lib/pkgconfig/`, `share/pkgconfig/`, `share/aclocal/`, `lib/cmake/`, `*.a`), when present. |
 | `<pkg>-doc-<ver>-<rev>.tar.zst` | Documentation (`share/man/`, `share/doc/`, `share/info/`), when present. |
 | `<pkg>-src-<ver>-<rev>.tar.zst` | Upstream source archive, when present. |
 | `<pkg>-<ver>-<rev>.sha256` | SHA-256 checksums for all assets in the release. |
@@ -24,7 +25,11 @@ https://github.com/unypkg/fruits/releases/download/<pkg>-<ver>-<rev>/<asset>
 
 ## Ecosystem
 
-- **[unypkg/root](https://github.com/unypkg/root)** — *the roots*: bootstrap toolchain and `/uny` base rootfs (`seedling`, `sapling`, `trunk`).
-- **[unypkg/tree](https://github.com/unypkg/tree)** — *the branches & buds*: package recipes, build tooling, and harvest indices.
-- **[unypkg/fruits](https://github.com/unypkg/fruits)** — *the harvest*: centralized split `.tar.zst` binary packages.
-- **[unypkg/unypkg](https://github.com/unypkg/unypkg)** — *the gardener*: `unyp` and `unyc`.
+| Repository | Role |
+| :--- | :--- |
+| [unypkg/root](https://github.com/unypkg/root) | *The roots*: bootstrap toolchain and `/uny` base rootfs (`seedling`, `sapling`, `trunk`). |
+| [unypkg/tree](https://github.com/unypkg/tree) | *The branches & bloom*: split package recipes (`bloom/`), build/DAG tooling (`tend/`), and signed indices (`harvest/`). |
+| [unypkg/pollen](https://github.com/unypkg/pollen) | *The pollen*: immutable, reproducible vendored source tarballs (GitHub Releases archive). |
+| [unypkg/fruits](https://github.com/unypkg/fruits) | *The harvest*: centralized, immutable split `.tar.zst` binary packages and `.sha256` checksums. |
+| [unypkg/unypkg](https://github.com/unypkg/unypkg) | *The gardener*: pure POSIX `sh` package manager (`unyp`) and chroot runner (`unyc`). |
+| [unypkg/.github](https://github.com/unypkg/.github) | *Org profile*: GitHub organization banner and profile README. |
